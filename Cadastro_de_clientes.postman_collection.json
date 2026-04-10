@@ -1,0 +1,88 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "Cadastro de clientes (API)",
+    "description": "Coleção para a API FastAPI em main.py. Defina a variável `clienteId` com o Id retornado ao criar ou listar clientes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "clienteId",
+      "value": "COLOQUE_AQUI_O_OBJECTID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/clientes",
+        "description": "GET /clientes — retorna todos os clientes ordenados por nome."
+      },
+      "response": []
+    },
+    {
+      "name": "Criar cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"email\": \"maria@email.com\",\n  \"idade\": 30\n}"
+        },
+        "url": "{{baseUrl}}/clientes",
+        "description": "POST /clientes — corpo JSON: nome, email, idade. Resposta 201 com o campo `id`."
+      },
+      "response": []
+    },
+    {
+      "name": "Obter cliente por Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/clientes/{{clienteId}}",
+        "description": "GET /clientes/{id} — use o ObjectId em string (24 caracteres hex)."
+      },
+      "response": []
+    },
+    {
+      "name": "Atualizar cliente (parcial)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Maria S. Atualizada\",\n  \"idade\": 31\n}"
+        },
+        "url": "{{baseUrl}}/clientes/{{clienteId}}",
+        "description": "PATCH /clientes/{id} — envie só os campos a alterar (nome, email e/ou idade)."
+      },
+      "response": []
+    },
+    {
+      "name": "Excluir cliente",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/clientes/{{clienteId}}",
+        "description": "DELETE /clientes/{id} — resposta 204 sem corpo se ok."
+      },
+      "response": []
+    }
+  ]
+}
